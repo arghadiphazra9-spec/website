@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pics Computer Centre - Leading IT Education in North Delhi</title>
+<style>
+  /* Base & Typography */
+  :root {
+    --primary-blue: #004d99;
+    --dark-blue: #003366;
+    --accent-orange: #ff5722;
+    --light-bg: #f0f8ff;
+    --text-dark: #333;
+    --text-light: #fcfcfc;
+  }
+
+  html {
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--text-light);
+    margin: 0;
+    padding: 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  h1, h2, h3 {
+    color: var(--primary-blue);
+    margin-top: 0;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 2.2em;
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-orange);
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+  a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    transition: color 0.3s ease;
+  }
+
+  /* Main Content Layout */
+  main {
+    max-width: 1200px;
+    margin: auto;
+  }
+  section {
+    padding: 60px 5%; /* Increased padding for more whitespace */
+  }
+
+  .container {
+    padding: 0 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Header & Navigation */
+  header {
+    background-color: #ffffff;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .logo {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--primary-blue);
+  }
+  nav a {
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-left: 25px;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  nav a::after { /* Underline hover effect */
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background-color: var(--accent-orange);
+      transition: width 0.3s ease;
+  }
+  nav a:hover {
+    color: var(--accent-orange);
+  }
+  nav a:hover::after {
+      width: 100%;
+  }
+
+  /* Hero Section */
+  #hero {
+    /* --- IMAGE ADDED --- */
+    /* Using a high-quality, royalty-free image from Unsplash */
+    background: linear-gradient(rgba(0, 51, 102, 0.75), rgba(0, 51, 102, 0.75)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 10%;
+    text-align: center;
+    margin-top: -1px; /* Aligns perfectly with sticky header */
+  }
+  #hero h1 {
+    color: white;
+    font-size: 3.2em;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Readability */
+  }
+  #hero p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+    font-weight: 300;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4); /* Readability */
+  }
+  .cta-button {
+    display: inline-block;
+    background-color: var(--accent-orange);
+    color: white;
+    padding: 14px 35px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .cta-button:hover {
+    background-color: #e64a19;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  }
+
+  /* --- NEW: About Section --- */
+  #about {
+    background: #ffffff;
+  }
+  .about-container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+  }
+  .about-text {
+      flex: 1;
+  }
+  .about-image {
+      flex: 1;
+      max-width: 500px;
+  }
+  .about-image img {
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+
+  /* Why Choose Us Grid */
+  #features {
+      background: var(--light-bg);
+  }
+  #features-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: center;
+  }
+  .feature-box {
+    flex-basis: 300px; /* Grow/shrink from 300px */
+    flex-grow: 1;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--primary-blue);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Micro-interaction */
+  }
+  .feature-box:hover {
+      transform: translateY(-8px); /* "Lift" effect on hover */
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+  .feature-box img { /* --- IMAGE ADDED --- */
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      object-fit: cover;
+      border: 3px solid var(--light-bg);
+  }
+  .feature-box h3 {
+      font-size: 1.3em;
+      color: var(--primary-blue);
+      margin-bottom: 10px;
+  }
+  
+  /* Courses List */
+  #courses-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+  }
+  #courses-list li {
+    width: calc(33.33% - 40px);
+    min-width: 300px;
+    background: #ffffff;
+    margin: 10px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-left: 5px solid var(--accent-orange);
+    border-radius: 5px;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Micro-interaction */
+  }
+  #courses-list li:hover {
+    transform: translateY(-5px); /* "Lift" effect */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+  }
+  
+  /* Testimonials */
+  #testimonials {
+    background: var(--light-bg);
+    padding: 60px 5%;
+    text-align: center;
+  }
+  .testimonial-container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+  }
+  .testimonial-quote {
+    flex-basis: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-bottom: 5px solid var(--primary-blue);
+  }
+  .testimonial-quote img { /* --- IMAGE ADDED --- */
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 4px solid var(--primary-blue);
+  }
+  .testimonial-quote p {
+    font-style: italic;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: #555;
+  }
+  .testimonial-quote footer {
+    font-weight: 700;
+    color: var(--accent-orange);
+    font-style: normal;
+    font-size: 1.1em;
+  }
+
+  /* Contact Form */
+  #contact form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #fdfdfd;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+  }
+  #contact form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #555;
+  }
+  #contact form input, #contact form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Important for 100% width */
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  #contact form input:focus, #contact form textarea:focus {
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 5px rgba(0,77,153,0.3);
+      outline: none;
+  }
+  #contact form button {
+      width: 100%;
+      font-size: 1.1em;
+      border: none;
+  }
+
+  /* Footer */
+  footer {
+    background-color: var(--dark-blue);
+    color: white;
+    text-align: center;
+    padding: 40px 5%;
+    margin-top: 40px;
+    font-size: 0.9em;
+  }
+  footer a {
+      color: #e6f7ff; /* Lighter color for readability */
+      text-decoration: underline;
+  }
+  footer a:hover {
+      color: var(--accent-orange);
+  }
+  
+  /* --- NEW: Mobile Navigation Toggle --- */
+  .nav-toggle {
+      display: none; /* Hide checkbox */
+  }
+  .nav-toggle-label {
+      display: none; /* Hide hamburger icon by default */
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+      position: relative;
+  }
+  .nav-toggle-label span,
+  .nav-toggle-label span::before,
+  .nav-toggle-label span::after {
+      display: block;
+      background: var(--text-dark);
+      height: 3px;
+      width: 100%;
+      border-radius: 2px;
+      position: absolute;
+      transition: all 0.3s ease;
+  }
+  .nav-toggle-label span::before {
+      content: '';
+      top: -8px;
+  }
+  .nav-toggle-label span::after {
+      content: '';
+      top: 8px;
+  }
+
+  /* --- Responsive Adjustments --- */
+  @media (max-width: 900px) {
+      .about-container {
+          flex-direction: column; /* Stack image and text */
+          text-align: center;
+      }
+      #courses-list li {
+          width: calc(50% - 40px); /* Two columns */
+      }
+  }
+
+  @media (max-width: 768px) {
+    #hero h1 {
+        font-size: 2.5em;
+    }
+    .feature-box {
+      width: 100%;
+    }
+    
+    /* Mobile Nav Activation */
+    .nav-toggle-label {
+        display: block; /* Show hamburger */
+    }
+    nav {
+        position: absolute;
+        top: 100%; /* Position below header */
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-height: 0; /* Hidden by default */
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+    }
+    nav a {
+        width: 100%;
+        text-align: center;
+        padding: 15px 0;
+        margin-left: 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    nav a::after {
+        display: none; /* Remove underline effect for mobile */
+    }
+    
+    /* Toggle Nav with Checkbox */
+    .nav-toggle:checked ~ nav {
+        max-height: 500px; /* Show nav */
+    }
+    /* Hamburger to "X" animation */
+    .nav-toggle:checked ~ .nav-toggle-label span {
+        background: transparent;
+    }
+    .nav-toggle:checked ~ .nav-toggle-label span::before {
+        transform: rotate(45deg);
+        top: 0;
+    }
+    .nav-toggle:checked ~ .nav-toggle-label span::after {
+        transform: rotate(-45deg);
+        top: 0;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    #hero h1 {
+        font-size: 2em;
+    }
+    #hero p {
+        font-size: 1.1em;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    #courses-list li {
+      width: 100%; /* Single column */
+      min-width: unset;
+      margin: 10px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Pics Computer Centre</div>
+  
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <label for="nav-toggle" class="nav-toggle-label">
+    <span></span>
+  </label>
+  
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#courses">Courses</a>
+    <a href="#features">Why Us</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="hero">
+    <h1>Launch Your IT Career in North Delhi</h1>
+    <p>Get Certified Training in Web Development, Python, and Digital Skills from Industry Experts. *100% Placement Assistance.*</p>
+    <a href="#contact" class="cta-button">View Courses & Enroll Now</a>
+  </section>
+  
+  <section id="about">
+    <div class="about-container">
+        <div class="about-image">
+            <img src="https://i.postimg.cc/YCYZhpWx/picscompter.png" alt="Students in a computer lab at Pics Computer Centre">
+        </div>
+        <div class="about-text">
+            <h2>Welcome to Pics Computer Centre</h2>
+            <p style="font-size: 1.1em; line-height: 1.7;">
+                For over a decade, Pics Computer Centre has been the trusted name in North Delhi for high-quality, job-oriented IT training. We believe in practical, hands-on learning that prepares you for the real world.
+            </p>
+            <p>
+                Our small batches, experienced faculty, and dedicated placement cell ensure you get the personal attention and career support you need to succeed. Join us and take the first step towards a bright future in technology.
+            </p>
+        </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Why Choose Pics Computer Centre?</h2>
+    <div id="features-grid">
+        <div class="feature-box">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=80&h=80&q=80" alt="Experienced instructor teaching">
+            <h3>Experienced Faculty</h3>
+            <p>Learn from professionals with 10+ years of real-world industry experience.</p>
+        </div>
+        <div class="feature-box">
+            <img src="https://images.unsplash.com/photo-1556761175-59736f6230ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=80&h=80&q=80" alt="Professional handshake for job assistance">
+            <h3>✅ 100% Job Assistance</h3>
+            <p>Dedicated placement support into *IT Companies, BPO/KPO, Call Centers,* and *Multinational Companies (MNCs)*.</p>
+        </div>
+        <div class="feature-box">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=80&h=80&q=80" alt="Students learning together">
+            <h3>Practical Training</h3>
+            <p>Hands-on learning environment with small batches for personalized attention (as seen in our classrooms).</p>
+        </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <h2>Our Complete Course Offerings</h2>
+    <ul id="courses-list">
+      <li>*Diploma & Certificate Courses:* Basic to Advanced IT Education</li>
+      <li>*MS Office:* Word, Excel, PowerPoint, Access</li>
+      <li>*Financial Accounting:* Tally ERP 9 with GST</li>
+      <li>*Programming:* C / C++ / JAVA / Python</li>
+      <li>*Web Technologies:* Web Designing (HTML, CSS, JavaScript)</li>
+      <li>*Hardware & Networking:* PC Maintenance, Networking Fundamentals</li>
+      <li>*Multimedia:* Photoshop / CorelDRAW</li>
+      <li>*Advanced Digital:* Data Entry, E-Accounting, DTP</li>
+      <li>*Specialized Certifications:* Networking, SQL, Oracle</li>
+    </ul>
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="#contact" class="cta-button" style="background: var(--primary-blue);">Enquire About Fees and Duration</a>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>⭐ Student Experience & Success</h2>
+    <div class="testimonial-container">
+        <div class="testimonial-quote">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=80&h=80&q=80" alt="Student Rishi V.">
+            <p>"The small class size meant I could ask questions easily and got *focused, one-on-one attention*. I learned more here in three months than I did anywhere else."</p>
+            <footer>— Rishi V. (Basic Computer Course Student)</footer>
+        </div>
+        <div class="testimonial-quote">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=80&h=80&q=80" alt="Student Anjali P.">
+            <p>"Our instructor was incredibly experienced in Python, teaching us *practical code* that is actually used in IT companies. The training feels genuine and job-oriented."</p>
+            <footer>— Anjali P. (Python Programming Student)</footer>
+        </div>
+    </div>
+  </section>
+  
+  <section id="contact">
+    <h2>📞 Get Started Today</h2>
+    <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em;">
+        We are located at Rohini Sector 24, North Delhi. <br>Contact us for a free counseling session.
+    </p>
+    
+    <form action="#" method="POST">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required />
+      
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required />
+      
+      <label for="course">Interested Course:</label>
+      <input type="text" id="course" name="course" placeholder="e.g., Python, Tally, MS Office" required />
+      
+      <label for="message">Your Message:</label>
+      <textarea id="message" name="message" rows="5" required placeholder="Tell us what you're looking to learn..."></textarea>
+      
+      <button type="submit" class="cta-button">Send Enquiry</button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 40px; line-height: 1.8;">
+        <h3>Our Location</h3>
+        <p><strong>Address:</strong> Rohini Sector 24, Near Babosa Mandir, North Delhi, Delhi, India</p>
+        <p><strong>Phone:</strong> +91-9876543210 | <strong>Email:</strong> contact@picscomputercentre.in</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 Pics Computer Centre. All rights reserved.</p>
+  <p><a href="#">Terms & Conditions</a> | <a href="#">Sitemap</a></p>
+</footer>
+
+</body>
+</html>
